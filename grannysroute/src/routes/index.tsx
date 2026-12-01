@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Facebook, Instagram, Youtube } from "lucide-react";
+import { Facebook, Gift, Instagram, Mail, PartyPopper, Youtube } from "lucide-react";
 import heroBg from "@/assets/granny-hero.png";
 import logo from "@/assets/grannys-route-logo.png";
 import rangerSquadCover from "@/assets/ranger-squad-cover.jpg";
@@ -30,6 +31,92 @@ export const Route = createFileRoute("/")({
     ],
   }),
 });
+
+function GiftForm({ giftName, buttonText, formId }: { giftName: string; buttonText: string; formId: string }) {
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+
+  if (sent) {
+    return (
+      <p className="text-sm text-foreground leading-relaxed">
+        <PartyPopper className="inline w-4 h-4 mr-1 text-accent" aria-hidden="true" />
+        Thank you! You&rsquo;re on the list &mdash; watch your inbox for your gift. Want all ten adventures?{" "}
+        <a href="https://payhip.com/b/E5Wl3" target="_blank" rel="noopener noreferrer" className="underline hover:text-accent transition">
+          Get the complete collection on Payhip
+        </a>
+        .
+      </p>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (!email.trim()) return;
+        try {
+          await fetch(`https://app.kit.com/forms/${formId}/subscriptions`, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ email_address: email.trim(), utf8: "✓" }),
+          });
+        } catch {
+          // Kit still receives most submissions; the thank-you state follows either way.
+        }
+        setSent(true);
+      }}
+    >
+      <label className="block text-xs text-muted-foreground mb-2 text-left" htmlFor={`gift-email-${giftName}`}>
+        Your email address
+      </label>
+      <div className="flex flex-col sm:flex-row gap-2">
+        <span className="flex items-center gap-2 flex-1 bg-background border border-border rounded-full px-4 py-2.5">
+          <Mail className="w-4 h-4 text-muted-foreground shrink-0" aria-hidden="true" />
+          <input
+            id={`gift-email-${giftName}`}
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground min-w-0"
+          />
+        </span>
+        <button type="submit" className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition whitespace-nowrap">
+          {buttonText}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function GiftForms() {
+  return (
+    <div className="grid md:grid-cols-2 gap-4 text-left">
+      <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
+        <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary text-accent mb-3">
+          <Gift className="w-5 h-5" aria-hidden="true" />
+        </span>
+        <h3 className="font-display text-xl text-foreground mb-2">Cozy&rsquo;s 2027 Calendar &mdash; FREE</h3>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+          Twelve months of Cozy&rsquo;s Hiding! puzzles &mdash; a new hidden-Cozy picture for every month of 2027, with a 5 Jars money tip on every page.
+        </p>
+        <GiftForm giftName="calendar" buttonText="SEND MY CALENDAR" formId="10252984" />
+      </div>
+      <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
+        <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary text-accent mb-3">
+          <Gift className="w-5 h-5" aria-hidden="true" />
+        </span>
+        <h3 className="font-display text-xl text-foreground mb-2">The $5 Ranger Squad, Book 1 (Route I) &mdash; FREE</h3>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+          The very first adventure, free. Meet Granny, Pappy, Xander, Addie &amp; Bear &mdash; and learn the 5 Jars around the campfire.
+        </p>
+        <GiftForm giftName="route1" buttonText="SEND MY BOOK" formId="10252664" />
+      </div>
+    </div>
+  );
+}
 
 function Index() {
   return (
@@ -126,24 +213,29 @@ function Index() {
           <p className="text-xs text-muted-foreground">
             available on{" "}
             <a
-              href="https://www.amazon.com/s?k=The+%245+Ranger+Squad&i=digital-text"
+              href="https://payhip.com/b/E5Wl3"
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-accent transition"
             >
-              Kindle
-            </a>{" "}
-            and{" "}
-            <a
-              href="https://www.lemonsqueezy.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-accent transition"
-            >
-              Lemon Squeezy
+              Payhip
             </a>
-            .
+            {" "}&mdash; and Book 1 is free below.
           </p>
+        </div>
+      </section>
+
+      {/* Free Gifts */}
+      <section id="gifts" className="px-6 md:px-12 py-12">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-xs uppercase tracking-[0.3em] text-accent mb-4">Free Gifts</p>
+          <h2 className="font-display italic text-2xl md:text-3xl text-primary mb-3">
+            A little gift, from Granny &amp; Cozy
+          </h2>
+          <p className="text-sm text-muted-foreground mb-8">
+            Two presents, no strings. Just tell us where to send them.
+          </p>
+          <GiftForms />
         </div>
       </section>
 
