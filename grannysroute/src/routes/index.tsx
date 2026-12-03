@@ -374,6 +374,7 @@ const socialLinks: { label: string; href: string; Icon: React.ComponentType<Icon
 ];
 
 const quickLinks: { label: string; href: string }[] = [
+  { label: "The $5 Ranger Squad — The Book", href: "https://grannysroute.org/book/" },
   { label: "Kiss My Cozy", href: "https://kissmycozy.com" },
 ];
 
