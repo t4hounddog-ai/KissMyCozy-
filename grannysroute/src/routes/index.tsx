@@ -374,13 +374,7 @@ const socialLinks: { label: string; href: string; Icon: React.ComponentType<Icon
 ];
 
 const quickLinks: { label: string; href: string }[] = [
-  { label: "Amazon", href: "https://www.amazon.com" },
   { label: "Kiss My Cozy", href: "https://kissmycozy.com" },
-  { label: "Walmart", href: "https://www.walmart.com" },
-  { label: "Etsy", href: "https://www.etsy.com" },
-  { label: "Upside", href: "https://www.upside.com" },
-  { label: "Visible", href: "https://www.visible.com" },
-  { label: "Kindle", href: "https://www.amazon.com/kindle-dbs/storefront" },
 ];
 
 const trails = [
