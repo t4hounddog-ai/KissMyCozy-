@@ -341,6 +341,7 @@ function Index() {
         <div className="flex flex-col items-center gap-1 text-sm text-foreground">
           <a href="https://grannysroute.org" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">grannysroute.org</a>
           <a href="mailto:grannysroute@gmail.com" className="hover:text-accent transition">grannysroute@gmail.com</a>
+          <a href="/privacy/" className="hover:text-accent transition">Privacy Policy</a>
         </div>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 w-full pt-4">
           <span>© {new Date().getFullYear()} Granny's Route. Walk gently.</span>
