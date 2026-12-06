@@ -78,6 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Granny's Route shares RV safety tools, free overnight stays, and travel stories to help RVers travel safer and slower." },
       { name: "author", content: "Granny Foor" },
       { name: "google-site-verification", content: "tkgWZcoDnPpZC8phrKCFTiS_D-_WHuz166ZoED8CZbo" },
+      { name: "impact-site-verification", content: "ca2aac01-c40b-41e7-acf0-f28beafc2830" },
       { property: "og:title", content: "Granny's Route — Adventure & RV Safety" },
       { property: "og:site_name", content: "Granny's Route" },
       { property: "og:description", content: "RV safety tools, free overnight stays, and travel stories from Granny Foor." },
