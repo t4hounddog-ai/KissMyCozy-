@@ -152,6 +152,9 @@ function Index() {
               Granny's App Family
             </a>
           </div>
+          <div className="mt-5 flex items-center justify-center w-full">
+            <a href="https://kissmycozy.com/free" className="inline-block whitespace-nowrap px-8 py-4 rounded-full bg-[#3b2416] text-[#fff7e8] text-lg font-bold hover:opacity-90 transition shadow-lg text-center">Get Route I FREE</a>
+          </div>
 
         </div>
 
