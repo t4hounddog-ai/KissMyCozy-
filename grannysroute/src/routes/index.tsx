@@ -289,6 +289,9 @@ function Index() {
             </li>
           ))}
         </ul>
+        <p className="mt-3 text-xs text-muted-foreground">
+          I may earn from qualifying purchases
+        </p>
 
         <nav aria-label="Social media" className="mt-8 flex flex-wrap items-start justify-center gap-8">
           {socialLinks.map(({ label, href, Icon }) => (
@@ -381,6 +384,7 @@ const socialLinks: { label: string; href: string; Icon: React.ComponentType<Icon
 const quickLinks: { label: string; href: string }[] = [
   { label: "The $5 Ranger Squad — The Book", href: "https://grannysroute.org/book/" },
   { label: "Kiss My Cozy", href: "https://kissmycozy.com" },
+  { label: "Cozy's Walmart Picks", href: "https://walmrt.us/4APTelS" },
 ];
 
 const trails = [
