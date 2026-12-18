@@ -289,6 +289,33 @@ function Index() {
             </li>
           ))}
         </ul>
+
+        <h3 className="font-display italic text-xl md:text-2xl text-primary mt-8 mb-3">
+          Granny&rsquo;s RV Picks
+        </h3>
+        <p className="text-sm text-muted-foreground mb-4">
+          Gear that rides in Granny&rsquo;s RV &mdash; the real things I use on the road.
+        </p>
+        <ul className="flex flex-wrap justify-center gap-2">
+          {rvPicks.map((p) => (
+            <li key={p.label}>
+              {p.href ? (
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block px-3 py-1 rounded-full bg-card border border-border text-xs text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition"
+                >
+                  {p.label}
+                </a>
+              ) : (
+                <span className="inline-block px-3 py-1 rounded-full bg-card border border-border text-xs text-foreground">
+                  {p.label}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
         <p className="mt-3 text-xs text-muted-foreground">
           I may earn from qualifying purchases
         </p>
@@ -385,6 +412,19 @@ const quickLinks: { label: string; href: string }[] = [
   { label: "The $5 Ranger Squad — The Book", href: "https://grannysroute.org/book/" },
   { label: "Kiss My Cozy", href: "https://kissmycozy.com" },
   { label: "Cozy's Walmart Picks", href: "https://walmrt.us/4APTelS" },
+];
+
+const rvPicks: { label: string; href?: string }[] = [
+  {
+    label: "VEVOR 8kW Diesel Heater",
+    href: "https://www.vevor.com/diesel-heater-c_10321/vevor-diesel-air-heater-12v-24v-8kw-bluetooth-app-remote-control-for-vehicles-p_010692097003",
+  },
+  {
+    label: "ALLPOWERS S2000 Solar Generator Kit — with 400W Solar Panel",
+    href: "https://walmrt.us/4APTelS",
+  },
+  { label: "Solar-to-XT60 Charge Cable", href: "https://walmrt.us/4APTelS" },
+  { label: "Portable Water Distiller" },
 ];
 
 const trails = [
