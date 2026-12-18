@@ -289,6 +289,9 @@ function Index() {
             </li>
           ))}
         </ul>
+        <p className="mt-3 text-xs text-muted-foreground">
+          I may earn from qualifying purchases
+        </p>
 
         <h3 className="font-display italic text-xl md:text-2xl text-primary mt-8 mb-3">
           Granny&rsquo;s RV Picks
@@ -412,6 +415,7 @@ const quickLinks: { label: string; href: string }[] = [
   { label: "The $5 Ranger Squad — The Book", href: "https://grannysroute.org/book/" },
   { label: "Kiss My Cozy", href: "https://kissmycozy.com" },
   { label: "Cozy's Walmart Picks", href: "https://walmrt.us/4APTelS" },
+  { label: "Granny's Amazon Shop", href: "https://www.amazon.com/shop/influencer-45f60d38" },
 ];
 
 const rvPicks: { label: string; href?: string }[] = [
