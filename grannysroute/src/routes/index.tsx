@@ -425,6 +425,10 @@ const rvPicks: { label: string; href?: string }[] = [
   },
   { label: "Solar-to-XT60 Charge Cable", href: "https://walmrt.us/4APTelS" },
   { label: "Portable Water Distiller" },
+  {
+    label: "Polar Fleece RV Dinette Cushion Covers",
+    href: "https://walmrt.us/4APTelS",
+  },
 ];
 
 const trails = [
