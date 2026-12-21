@@ -377,6 +377,8 @@ function Index() {
         <div className="flex flex-col items-center gap-1 text-sm text-foreground">
           <a href="https://grannysroute.org" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">grannysroute.org</a>
           <a href="mailto:grannysroute@gmail.com" className="hover:text-accent transition">grannysroute@gmail.com</a>
+          <a href="/about/" className="hover:text-accent transition">About</a>
+          <a href="/contact/" className="hover:text-accent transition">Contact</a>
           <a href="/privacy/" className="hover:text-accent transition">Privacy Policy</a>
           <a href="/support/" className="hover:text-accent transition">We Support Rescue</a>
         </div>
