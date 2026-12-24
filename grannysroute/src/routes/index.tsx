@@ -242,6 +242,26 @@ function Index() {
         </div>
       </section>
 
+      {/* Crumb — Give Some */}
+      <section className="px-6 md:px-12 py-12">
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-card border border-border rounded-2xl p-6 shadow-sm text-left">
+            <h2 className="font-display text-xl text-foreground mb-2">Crumb &mdash; a business that gives back</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+              Cozy, our Pomapoo puppy, wears a Crumb tag on her pink collar. If she ever wandered off, anyone who finds her can scan it and help her home &mdash; no app needed.
+            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+              When you sign up for Crumb through Cozy&rsquo;s link, <strong className="text-foreground">Crumb sends $10 to Animal Charity of Ohio</strong>. Your pup gets a way home, and a shelter dog gets help. That&rsquo;s a business worth supporting.
+            </p>
+            <p>
+              <a href="https://crumb.pet/r/sheri-mestichelli-foor-t8il0e" target="_blank" rel="noopener noreferrer" className="inline-block px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition">
+                Get Cozy&rsquo;s Crumb Link
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Stories */}
       <section id="stories" className="px-6 md:px-12 py-12 bg-secondary/60 backdrop-blur-sm">
 
