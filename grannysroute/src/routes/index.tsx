@@ -177,19 +177,29 @@ function Index() {
 
           </div>
           <div className="md:col-span-8 grid sm:grid-cols-2 gap-4">
-            {trails.map((t, i) => (
-              <article
-                key={t.name}
-                className="group p-4 rounded-2xl bg-card border border-border hover:border-accent/40 transition text-center"
-              >
-                <div className="flex items-baseline justify-between mb-3">
-                  <span className="text-xs text-muted-foreground">0{i + 1}</span>
-                  <span className="text-xs text-accent">{t.distance}</span>
-                </div>
-                <h3 className="font-display text-2xl text-foreground mb-1">{t.name}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{t.note}</p>
-              </article>
-            ))}
+            {trails.map((t, i) => {
+              const cardClass =
+                "group block p-4 rounded-2xl bg-card border border-border hover:border-accent/40 transition text-center";
+              const cardBody = (
+                <>
+                  <div className="flex items-baseline justify-between mb-3">
+                    <span className="text-xs text-muted-foreground">0{i + 1}</span>
+                    <span className="text-xs text-accent">{t.distance}</span>
+                  </div>
+                  <h3 className="font-display text-2xl text-foreground mb-1">{t.name}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{t.note}</p>
+                </>
+              );
+              return t.href ? (
+                <a key={t.name} href={t.href} className={cardClass}>
+                  {cardBody}
+                </a>
+              ) : (
+                <article key={t.name} className={cardClass}>
+                  {cardBody}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -457,11 +467,11 @@ const rvPicks: { label: string; href?: string }[] = [
   },
 ];
 
-const trails = [
+const trails: { name: string; distance: string; note: string; href?: string }[] = [
   { name: "GrannysRoute", distance: "", note: "The safety-first navigational companion." },
   { name: "Granny's RV Garage", distance: "", note: "Safety begins with our rig. Maintenance tracker and receipt storage." },
   { name: "RVBridgesafe", distance: "", note: "Checks for bridge heights for safest route." },
   { name: "Granny's RV Pre-trip Check", distance: "", note: "Pack up! Be road ready." },
-  { name: "Granny's Solar Weekend Power Check", distance: "", note: "Will I have enough power?" },
+  { name: "Granny's Solar Weekend Power Check", distance: "", note: "Will I have enough power?", href: "https://grannysroute.org/power-check/" },
 ];
 
