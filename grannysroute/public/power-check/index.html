@@ -539,6 +539,7 @@
       <h2>Solar Panel</h2>
       <p class="shop-spec" id="shop-solar-spec"></p>
       <p class="shop-note" id="shop-solar-note"></p>
+      <p class="shop-note">Granny&rsquo;s pick: the ALLPOWERS SP037 400W foldable panel &mdash; the one I use.</p>
       <div class="shop-buttons">
         <a class="shop-btn amazon" id="shop-solar-amazon" href="#" target="_blank" rel="noreferrer">Shop on Amazon</a>
         <a class="shop-btn walmart" id="shop-solar-walmart" href="#" target="_blank" rel="noreferrer">Shop on Walmart</a>
@@ -549,6 +550,7 @@
       <h2>Battery</h2>
       <p class="shop-spec" id="shop-battery-spec"></p>
       <p class="shop-note" id="shop-battery-note"></p>
+      <p class="shop-note">Granny&rsquo;s pick: the ALLPOWERS S2000 power station &mdash; the generator I use.</p>
       <div class="shop-buttons">
         <a class="shop-btn amazon" id="shop-battery-amazon" href="#" target="_blank" rel="noreferrer">Shop on Amazon</a>
         <a class="shop-btn walmart" id="shop-battery-walmart" href="#" target="_blank" rel="noreferrer">Shop on Walmart</a>
@@ -556,15 +558,15 @@
     </section>
 
     <section class="card">
-      <h2>Charge Controller</h2>
-      <p class="shop-spec" id="shop-controller-spec"></p>
-      <p class="shop-note">MPPT is more efficient than PWM. Match amps to your panel setup.</p>
+      <h2>Cords &amp; Cables</h2>
+      <p class="shop-spec" id="shop-cords-spec"></p>
+      <p class="shop-note">The cord that connects your panel to your power station &mdash; the one I use.</p>
       <div class="shop-buttons">
-        <a class="shop-btn amazon" id="shop-controller-amazon" href="#" target="_blank" rel="noreferrer">Shop on Amazon</a>
-        <a class="shop-btn walmart" id="shop-controller-walmart" href="#" target="_blank" rel="noreferrer">Shop on Walmart</a>
+        <a class="shop-btn amazon" id="shop-cords-amazon" href="#" target="_blank" rel="noreferrer">Shop on Amazon</a>
       </div>
     </section>
 
+    <p class="shop-note" style="text-align:center">I may earn from qualifying purchases.</p>
     <p class="forever-banner">This list is yours forever. No subscription. No expiration.</p>
   </div>
 </main>
@@ -677,7 +679,7 @@ function forecastUrl(zip) {
 }
 
 function amazonSearch(query) {
-  return "https://www.amazon.com/s?k=" + encodeURIComponent(query);
+  return "https://www.amazon.com/s?k=" + encodeURIComponent(query) + "&tag=sherimestiche-20";
 }
 
 function walmartSearch(query) {
@@ -920,19 +922,18 @@ function fmt(n) {
     $("shop-solar-note").textContent = result.extraSolar > 0
       ? "You need " + fmt(result.extraSolar) + "W more than the " + fmt(solarW) + "W you have now."
       : "Your current " + fmt(solarW) + "W already covers this trip \u2014 no extra panel needed.";
-    $("shop-solar-amazon").href = amazonSearch(fmt(result.recSolar) + " watt solar panel RV");
-    $("shop-solar-walmart").href = walmartSearch(fmt(result.recSolar) + " watt solar panel RV");
+    $("shop-solar-amazon").href = amazonSearch("ALLPOWERS SP037 400W foldable solar panel");
+    $("shop-solar-walmart").href = "https://walmrt.us/4APTelS";
 
     $("shop-battery-spec").textContent = fmt(result.recBattery) + "Ah " + typeLabel + " Battery";
     $("shop-battery-note").textContent = result.extraBattery > 0
       ? "You need " + fmt(result.extraBattery) + "Ah more than the " + fmt(ah) + "Ah you have now."
       : "Your current " + fmt(ah) + "Ah " + typeLabel + " battery covers this trip.";
-    $("shop-battery-amazon").href = amazonSearch(fmt(result.recBattery) + "Ah " + typeSearch + " battery 12V");
-    $("shop-battery-walmart").href = walmartSearch(fmt(result.recBattery) + "Ah " + typeSearch + " battery 12V");
+    $("shop-battery-amazon").href = amazonSearch("ALLPOWERS S2000 portable power station 2000W 1500Wh");
+    $("shop-battery-walmart").href = "https://walmrt.us/4APTelS";
 
-    $("shop-controller-spec").textContent = fmt(result.controllerAmps) + "A MPPT Charge Controller";
-    $("shop-controller-amazon").href = amazonSearch(fmt(result.controllerAmps) + " amp MPPT solar charge controller");
-    $("shop-controller-walmart").href = walmartSearch(fmt(result.controllerAmps) + " amp MPPT solar charge controller");
+    $("shop-cords-spec").textContent = "Solar-to-XT60 Charge Cable";
+    $("shop-cords-amazon").href = amazonSearch("solar panel to XT60 charge cable");
   }
 
   $("to-shopping").addEventListener("click", function () {
