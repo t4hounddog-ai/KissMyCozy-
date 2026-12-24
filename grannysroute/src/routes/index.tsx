@@ -469,7 +469,7 @@ const rvPicks: { label: string; href?: string }[] = [
 
 const trails: { name: string; distance: string; note: string; href?: string }[] = [
   { name: "GrannysRoute", distance: "", note: "The safety-first navigational companion." },
-  { name: "Granny's RV Garage", distance: "", note: "Safety begins with our rig. Maintenance tracker and receipt storage." },
+  { name: "Granny's RV Garage", distance: "", note: "Safety begins with our rig. Maintenance tracker and receipt storage.", href: "https://muse.ai/s/granny-s-rv-garage-zs6xcxdxsxoxxxbaxf/wFW57E64iUVxG0rKG8lzdXNkrOzzAvWT6W4duhBWkyo" },
   { name: "RVBridgesafe", distance: "", note: "Checks for bridge heights for safest route." },
   { name: "Granny's RV Pre-trip Check", distance: "", note: "Pack up! Be road ready.", href: "https://grannysroute.org/pre-trip/" },
   { name: "Granny's Solar Weekend Power Check", distance: "", note: "Will I have enough power?", href: "https://grannysroute.org/power-check/" },
