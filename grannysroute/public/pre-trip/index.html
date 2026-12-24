@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RV Pre-trip Checklist — Grannysroute.org</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #f4f7f2;
+      color: #2c3e2d;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8b6914;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+
+    h1 em {
+      font-weight: 400;
+      font-style: italic;
+      color: #6b8f5e;
+    }
+
+    .tagline {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #718271;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Progress */
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.7rem;
+      color: #718271;
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #d8e2d4;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #6b8f5e;
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .all-done {
+      font-style: italic;
+      color: #6b8f5e;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .stitch {
+      border-top: 1px dashed #c8d5c2;
+      margin: 1.25rem 0;
+    }
+
+    /* Categories */
+    .category { margin-bottom: 2rem; }
+
+    .cat-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #8b6914;
+      margin-bottom: 0.65rem;
+    }
+
+    .item-list { display: flex; flex-direction: column; gap: 0.35rem; }
+
+    .item-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 3px;
+      border: 1px solid #c8d5c2;
+      background: #eef2eb;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .item-btn:hover { border-color: rgba(107,143,94,0.5); background: #e4eae0; }
+    .item-btn.done  { background: rgba(107,143,94,0.08); border-color: rgba(107,143,94,0.3); }
+
+    .checkbox {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+      border: 2px solid #c8d5c2;
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .item-btn.done .checkbox {
+      background: #6b8f5e;
+      border-color: #6b8f5e;
+    }
+
+    .checkmark {
+      display: none;
+      width: 10px; height: 10px;
+    }
+
+    .item-btn.done .checkmark { display: block; }
+
+    .num {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.65rem;
+      color: #718271;
+      width: 18px;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .item-btn.done .item-name {
+      text-decoration: line-through;
+      color: #718271;
+    }
+
+    /* Actions */
+    .actions {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 3px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      border-color: #c8d5c2;
+      background: transparent;
+      color: #718271;
+    }
+
+    .btn-outline:hover { color: #2c3e2d; border-color: rgba(44,62,45,0.3); }
+
+    .btn-primary {
+      background: #6b8f5e;
+      color: #fff;
+      box-shadow: 0 4px 14px -4px rgba(107,143,94,0.4);
+    }
+
+    .btn-primary:hover { background: rgba(107,143,94,0.85); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #8b6914;
+      color: #fff;
+      box-shadow: 0 4px 14px -4px rgba(139,105,20,0.4);
+    }
+
+    .btn-secondary:hover { background: rgba(139,105,20,0.85); }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed #c8d5c2;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.65rem;
+      color: #a0a89e;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+    }
+
+    footer a { color: #6b8f5e; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media print {
+      .actions, footer { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .item-btn { border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <p class="eyebrow">Grannysroute.org · Pre-trip</p>
+  <h1>RV Pre-trip<br><em>Checklist</em></h1>
+  <p class="tagline">Check each item before you roll out. Safe travels, friend!</p>
+
+  <div class="progress-row">
+    <span id="prog-label">0 of 20 complete</span>
+    <span id="prog-pct">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  <p class="all-done" id="all-done">✓ All clear! You're ready to roll. Safe travels! 🌿</p>
+
+  <div class="stitch"></div>
+
+  <div id="checklist"></div>
+
+  <div class="actions">
+    <button class="btn btn-outline" onclick="resetAll()">
+      ↺ Reset
+    </button>
+    <button class="btn btn-outline" onclick="window.print()">
+      🖨 Print
+    </button>
+    <button class="btn btn-primary" id="pdf-btn" onclick="downloadPDF()">
+      ↓ Download PDF
+    </button>
+  </div>
+
+  <footer>
+    <span>© 2026 Granny Foor</span>
+    <a href="https://grannysroute.org/about">About Granny Foor</a>
+    <a href="https://grannysroute.org/privacy">Privacy Policy</a>
+  </footer>
+</div>
+
+<script>
+const CATEGORIES = [
+  { label: 'General Checks', items: ['Check Fluid Levels','Inspect Tires','Test Lights','Inspect Battery','Emergency Kit'] },
+  { label: 'Motorhome Specific Checks', items: ['Engine Check','Generator Functionality','Awning Operation'] },
+  { label: 'Towing Specific Checks', items: ['Hitch Inspection','Load Balancing','Safety Chains & Breakaway Switches'] },
+  { label: 'Interior Checks', items: ['Propane System Test','Appliances & HVAC Functionality','Fresh Water System'] },
+  { label: 'Exterior Checks', items: ['Seals & Caulking Inspection','Clean Windows & Mirrors'] },
+  { label: 'Trip Prep', items: ['Roadside Assistance Plan','Manuals Ready','Confirm Reservations','Trip Navigation Prep'] },
+];
+
+const TOTAL = CATEGORIES.reduce((s, c) => s + c.items.length, 0);
+let checked = {};
+let globalNum = 0;
+
+function render() {
+  const container = document.getElementById('checklist');
+  container.innerHTML = '';
+  globalNum = 0;
+  CATEGORIES.forEach(cat => {
+    const sec = document.createElement('div');
+    sec.className = 'category';
+    const lbl = document.createElement('p');
+    lbl.className = 'cat-label';
+    lbl.textContent = cat.label;
+    sec.appendChild(lbl);
+    const list = document.createElement('div');
+    list.className = 'item-list';
+    cat.items.forEach(item => {
+      const key = `item-${globalNum}`;
+      const num = ++globalNum;
+      const btn = document.createElement('button');
+      btn.className = 'item-btn' + (checked[key] ? ' done' : '');
+      btn.setAttribute('data-key', key);
+      btn.onclick = () => toggle(key);
+      btn.innerHTML = `
+        <span class="checkbox">
+          <svg class="checkmark" fill="none" viewBox="0 0 12 12">
+            <path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="num">${String(num).padStart(2,'0')}</span>
+        <span class="item-name">${item}</span>
+      `;
+      list.appendChild(btn);
+    });
+    sec.appendChild(list);
+    container.appendChild(sec);
+  });
+  updateProgress();
+}
+
+function toggle(key) {
+  checked[key] = !checked[key];
+  const btn = document.querySelector(`[data-key="${key}"]`);
+  if (btn) btn.className = 'item-btn' + (checked[key] ? ' done' : '');
+  updateProgress();
+}
+
+function updateProgress() {
+  const done = Object.values(checked).filter(Boolean).length;
+  const pct = Math.round((done / TOTAL) * 100);
+  document.getElementById('prog-label').textContent = `${done} of ${TOTAL} complete`;
+  document.getElementById('prog-pct').textContent = `${pct}%`;
+  document.getElementById('prog-fill').style.width = `${pct}%`;
+  document.getElementById('all-done').style.display = done === TOTAL ? 'block' : 'none';
+}
+
+function resetAll() {
+  checked = {};
+  render();
+}
+
+function downloadPDF() {
+  const btn = document.getElementById('pdf-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Generating...';
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+  const W = doc.internal.pageSize.getWidth();
+  const H = doc.internal.pageSize.getHeight();
+  const L = 56;
+  const R = W - 56;
+
+  doc.setFillColor(244, 247, 242);
+  doc.rect(0, 0, W, H, 'F');
+
+  doc.setFillColor(107, 143, 94);
+  doc.rect(0, 0, W, 80, 'F');
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(22);
+  doc.setFont('helvetica', 'bold');
+  doc.text('RV PRE-TRIP CHECK', L, 38);
+
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Grannysroute.org · Road-tested, granny-vetted', L, 58);
+
+  doc.setFontSize(9);
+  doc.text('Date: _______________', R - 110, 48);
+
+  doc.setTextColor(44, 62, 45);
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'italic');
+  doc.text('Check each item before you roll out. Safe travels, friend!', L, 106);
+
+  let y = 128;
+  const boxSize = 11;
+  let itemNum = 0;
+
+  for (const cat of CATEGORIES) {
+    doc.setFontSize(7.5);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(139, 105, 20);
+    doc.text(cat.label.toUpperCase(), L, y);
+    y += 4;
+
+    doc.setDrawColor(200, 213, 194);
+    doc.setLineWidth(0.5);
+    doc.line(L, y + 1, R, y + 1);
+    y += 12;
+
+    for (const item of cat.items) {
+      itemNum++;
+      doc.setDrawColor(107, 143, 94);
+      doc.setLineWidth(0.8);
+      doc.rect(L, y - boxSize + 2, boxSize, boxSize);
+
+      doc.setFontSize(7);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(120, 140, 120);
+      doc.text(String(itemNum).padStart(2, '0'), L + boxSize + 4, y - 2);
+
+      doc.setFontSize(9.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(44, 62, 45);
+      doc.text(item, L + boxSize + 18, y - 1);
+
+      y += 22;
+
+      if (y > H - 80) {
+        doc.addPage();
+        doc.setFillColor(244, 247, 242);
+        doc.rect(0, 0, W, H, 'F');
+        y = 60;
+      }
+    }
+    y += 14;
+  }
+
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p);
+    doc.setFillColor(107, 143, 94);
+    doc.rect(0, H - 36, W, 36, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'italic');
+    doc.text('© 2026 Granny Foor · Grannysroute.org · Every provision on this site is road-tested and granny-vetted.', L, H - 14);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`Page ${p} of ${pages}`, R - 40, H - 14);
+  }
+
+  doc.save('RV-Pre-trip-Checklist-Grannysroute.pdf');
+
+  btn.disabled = false;
+  btn.textContent = '↓ Download PDF';
+}
+
+render();
+</script>
+</body>
+</html>
